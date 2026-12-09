@@ -1,0 +1,5 @@
+# CODEOWNERS — every PR requires review from the owner(s) listed here.
+# Replace @aymanjourney with the actual GitHub username(s).
+# Add per-path overrides below the catch-all as the project grows.
+
+* @aymanjourney

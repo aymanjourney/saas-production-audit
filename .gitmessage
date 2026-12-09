@@ -1,0 +1,16 @@
+# <type>(<scope>): <description>   ← 72 chars max
+#
+# Types: feat | fix | perf | refactor | test | docs | chore | ci
+# Append ! for breaking change: feat!: ...
+#
+# Body (optional) — the WHY, wrapped at 72 chars:
+#
+#
+# Footer (optional):
+# BREAKING CHANGE: <what breaks and how to migrate>
+# Closes #<issue>
+#
+# Examples:
+#   feat(api): add retry policy with exponential backoff
+#   fix(backtest): guard against NaN in Sharpe calculation
+#   chore(deps): bump pandas to 2.2.1
