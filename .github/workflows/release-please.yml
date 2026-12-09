@@ -1,0 +1,25 @@
+# release-please — version, changelog and GitHub Release from Conventional Commits.
+# Every merge to main is read; release-please opens a PR holding the version bump and the
+# changelog entry. Merging that PR tags the release and publishes it.
+name: Release Please
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: release-please
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      # Pinned to a commit SHA: a tag can be moved to point at other code.
+      - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4.4.1
+        with:
+          release-type: simple
