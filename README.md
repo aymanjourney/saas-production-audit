@@ -85,4 +85,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). The package is meant to change after eac
 
 ## Support
 
-If this audit saved you a bad launch, you can buy the work a coffee: [ko-fi.com/555](https://ko-fi.com/555).
+[ko-fi.com/555](https://ko-fi.com/555).
