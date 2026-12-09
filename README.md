@@ -57,9 +57,28 @@ assets/banner.jpg               this page's artwork
 
 No scripts to install or trust: the reference queries are meant to be read and run one at a time, and the signals are counted by the agent with its ordinary file tools.
 
-## Using it
+## Install
 
-It is written as a skill, so it works as one: put the folder where your agent loads skills from (for example `~/.claude/skills/`), or paste `SKILL.md` into the conversation and follow the procedure.
+No dependency, no build step, no install script. The folder is the skill, so installing it means putting it where your agent reads skills from.
+
+```bash
+# Claude Code, and anything else that reads ~/.claude/skills
+git clone https://github.com/aymanjourney/saas-production-audit.git ~/.claude/skills/saas-production-audit
+
+# Gemini CLI
+git clone https://github.com/aymanjourney/saas-production-audit.git ~/.gemini/config/skills/saas-production-audit
+```
+
+To update later: `git -C ~/.claude/skills/saas-production-audit pull`.
+
+| Where | Path |
+|---|---|
+| Claude Code | `~/.claude/skills/saas-production-audit` |
+| Gemini CLI | `~/.gemini/config/skills/saas-production-audit` |
+| Another agent with a skill folder | that folder, as long as `SKILL.md` sits at its top |
+| No skill loader | paste `SKILL.md` into the conversation and follow the procedure |
+
+## Use it
 
 For one audit run:
 
