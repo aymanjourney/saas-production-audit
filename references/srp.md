@@ -30,7 +30,7 @@ Size alone is never a finding. A 2,000-line vocabulary file is one responsibilit
 
 ## Procedure
 
-1. `node scripts/srp-signals.mjs <repo> <evidence-dir> src,server,...` ranks files by concerns touched (render / data / http / rules / copy / format / storage), size, exports and state hooks. **A rank is a reading list.**
+1. Rank the files with `references/srp-signals.md`: collect lines, exports, top-level functions, hooks and the concerns each file touches (render / data / http / rules / copy / format / storage), then read the top ~25. A rank is a reading list, and the counting is done by the agent with its own file tools, not by a shipped script.
 2. Read the top ~25. Also list every database function defined in more than one migration and read its latest body against the first.
 3. For each exported symbol of a mixed module, count its importers outside tests. Zero means dead.
 4. Record large-but-single-purpose units under "Checked, not a finding".
@@ -38,4 +38,4 @@ Size alone is never a finding. A 2,000-line vocabulary file is one responsibilit
 
 ## Updating
 
-Add a row to "Where it paid" when a run finds a new shape that caused a real defect. Tune the concern regexes in `scripts/srp-signals.mjs` when a false positive recurs, as `<T>` generics did before JSX detection was limited to `.tsx`.
+Add a row to "Where it paid" when a run finds a new shape that caused a real defect. Tune the concern signals in `references/srp-signals.md` when a false positive recurs, as `<T>` generics did before JSX detection was limited to `.tsx`.

@@ -2,8 +2,8 @@
 name: saas-production-audit
 description: Run a focused, evidence-based production-readiness audit of a SaaS (auth, RLS, credits/billing, payments, providers, reliability, deploy), plus a Single Responsibility (SRP) pass, repeatable run after run with persistent findings ledgers and no scores. TRIGGER when asked for a production-readiness audit, an SRP / Single Responsibility audit, god files or mixed responsibilities, a "before real customers" review, "what could break / leak / cost money", a security + billing + reliability inspection of a whole product, a re-audit after fixes, or when setting up a repeatable audit folder for a project.
 metadata:
-  version: 1.1.1
-  updated: 2026-09-17
+  version: 1.2.0
+  updated: 2026-12-09
 ---
 
 # A production-readiness audit that finds real things
@@ -47,7 +47,7 @@ The 13 areas and their sharp questions are in `references/areas.md`. The four th
 ## Procedure
 
 1. **Set up the folder once** (`templates/`): `BRIEF.md` (scope), `PLAYBOOK.md` (where each area lives in *this* codebase), `FINDINGS.md` (ledger), `CHANGELOG.md`, `probes/`, `runs/NNNN-date/`.
-2. **Collect evidence with read-only probes.** `scripts/supabase-access.sql` holds the access-control questions for any Supabase project. Add platform, host and repository probes, and one runner that writes everything into `runs/NNNN-date/evidence/`.
+2. **Collect evidence with read-only probes.** `references/access-queries.md` holds the access-control questions for any Supabase project. Add platform, host and repository probes, and one runner that writes everything into `runs/NNNN-date/evidence/`.
 3. **Read the code** along the critical chain: users → searches/jobs → results → credits → payments. Probes find the known failure shapes; reading finds new ones.
 4. **Write behaviour probes** for each money or permission failure path you suspect (`templates/behaviour.probe.test.ts`), and run them.
 5. **Write the report** (`templates/REPORT.md`):
@@ -63,7 +63,7 @@ The 13 areas and their sharp questions are in `references/areas.md`. The four th
 
 ## The SRP pass
 
-When a Single Responsibility audit is asked for, follow `references/srp.md`. It uses the same finding format, has its own `SRP-NNN` ledger, and is ranked by `scripts/srp-signals.mjs`. Look first for **one responsibility implemented twice**: that is the SRP break that becomes a security or billing finding.
+When a Single Responsibility audit is asked for, follow `references/srp.md`. It uses the same finding format, has its own `SRP-NNN` ledger, and is ranked by the procedure in `references/srp-signals.md`. Look first for **one responsibility implemented twice**: that is the SRP break that becomes a security or billing finding.
 
 ## What not to do
 
@@ -77,7 +77,7 @@ When a Single Responsibility audit is asked for, follow `references/srp.md`. It 
 This package is meant to change. After each audit that used it:
 
 - A failure shape that the areas list did not prompt → add its question to `references/areas.md` with the one-line story of what it cost.
-- A probe that proved generally useful → add it to `scripts/` or `templates/`, stripped of project names.
+- A probe that proved generally useful → add it to `references/` or `templates/`, stripped of project names.
 - A rule here that misled → fix it now, and say why in the commit.
 - Bump `metadata.version` (minor for a new question or probe, major for a changed rule) and `updated`, then commit.
 
