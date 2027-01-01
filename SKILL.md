@@ -2,8 +2,8 @@
 name: saas-production-audit
 description: Run a focused, evidence-based production-readiness audit of a SaaS (auth, RLS, credits/billing, payments, providers, reliability, deploy), plus a Single Responsibility (SRP) pass, repeatable run after run with persistent findings ledgers and no scores. TRIGGER when asked for a production-readiness audit, an SRP / Single Responsibility audit, god files or mixed responsibilities, a "before real customers" review, "what could break / leak / cost money", a security + billing + reliability inspection of a whole product, a re-audit after fixes, or when setting up a repeatable audit folder for a project.
 metadata:
-  version: 1.2.0
-  updated: 2026-12-09
+  version: 1.3.0
+  updated: 2027-01-01
 ---
 
 # A production-readiness audit that finds real things
@@ -64,6 +64,10 @@ The 13 areas and their sharp questions are in `references/areas.md`. The four th
 ## The SRP pass
 
 When a Single Responsibility audit is asked for, follow `references/srp.md`. It uses the same finding format, has its own `SRP-NNN` ledger, and is ranked by the procedure in `references/srp-signals.md`. Look first for **one responsibility implemented twice**: that is the SRP break that becomes a security or billing finding.
+
+## Starting from an idea
+
+`references/build-prompts.md` holds ten small SaaS builds. Each build prompt already specifies the money and permission paths this audit looks for (ownership checks under RLS, idempotent charges, raw-body webhook verification, rate-limited public endpoints), and each idea lists the first questions to audit for that shape. A prompt reduces the findings; it is not evidence, so audit what it builds.
 
 ## What not to do
 

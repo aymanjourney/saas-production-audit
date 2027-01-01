@@ -48,6 +48,7 @@ references/areas.md             the 13 audit areas, with the question that finds
 references/srp.md               the Single Responsibility pass and how to rank it
 references/srp-signals.md       how to rank source files by concerns, size and exports
 references/access-queries.md    the read-only access-control questions and their queries
+references/build-prompts.md     ten small SaaS builds, with audit-ready prompts and first questions
 templates/BRIEF.md              scope and severity scale
 templates/FINDINGS.md           permanent findings ledger
 templates/REPORT.md             the run report
@@ -86,6 +87,8 @@ For one audit run:
 2. Collect evidence read-only: live function bodies, live auth config, platform API, host.
 3. Write behaviour probes for each suspected money or permission failure, and run them on a throwaway database. Never production data.
 4. Write the report and update the ledger. IDs stay forever; a returning finding reopens its row.
+
+Starting from zero: `references/build-prompts.md` has ten small SaaS briefs with build prompts that already specify the money and permission paths this audit checks, plus the questions to ask first for each shape.
 
 ## Non-negotiables
 
